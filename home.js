@@ -95,7 +95,7 @@
       var a = []; try { a = JSON.parse(localStorage.getItem('j2me.netlog') || '[]'); } catch (e) {}
       draw('Network log', [{ l: 'Clear log', s: a.length + (a.length === 1 ? ' entry' : ' entries'), fn: function () { try { localStorage.removeItem('j2me.netlog'); } catch (e) {} V.netlog(); } }, { t: a.length ? a.slice().reverse().map(esc).join('<br><br>') : 'No requests yet. Run an app that goes online, then look here.' }]); keys('Clear', 'Back');
     },
-    about: function () { draw('About', [{ t: '<b>CloudJava</b>Version - ' + ver + '<br>Developer - Tasmon Islam<br>Contact - tasmon@outlook.com<br>Engine - freej2me-web by zb3 (GPLv3), based on FreeJ2ME<br>Java runtime - CheerpJ<br><br>Enjoying CloudJava? Your donation helps support ongoing development and maintenance.<br><a href="https://www.linkcore.xyz/make-a-donation" target="_blank" rel="noopener noreferrer">Make a donation</a>' }]); keys('', 'Back'); }
+    about: function () { draw('About', [{ t: '<b>CloudJava</b>Version - ' + ver + '<br>Developer - Tasmon Islam<br>Contact - tasmon@outlook.com<br>Engine - freej2me-web by zb3 (GPLv3), based on FreeJ2ME<br>Java runtime - CheerpJ<br><br>Enjoying CloudJava? Your donation helps support ongoing development and maintenance.<br>Make a Donation at www.linkcore.xyz/make-a-donation' }]); keys('', 'Back'); }
   };
   function keys(l, r) { L.textContent = l; R.textContent = r; }
   function go(v, replace) { sel = 0; if (v !== view && !replace) { depth++; history.pushState({ v: v, d: depth }, '', '#' + v); } view = v; V[v](); }
